@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Attendance</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .attendance-wrapper {
+            display: flex;
+            gap: 30px;
+        }
+
+        .column {
+            flex: 1;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+        }
+
+        .column h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 22px;
+        }
+
+        .not-marked h2 {
+            color: #dc3545;
+        }
+
+        .marked h2 {
+            color: #28a745;
+        }
+
+        .employee-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f2f2f2;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .marked .employee-card {
+            background: #dff5e3;
+        }
+
+        .employee-info {
+            line-height: 1.4;
+        }
+
+        .employee-info strong {
+            font-size: 16px;
+        }
+
+        .employee-info span {
+            font-size: 14px;
+            color: #555;
+        }
+
+        button {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .mark-btn {
+            background: #28a745;
+            color: white;
+        }
+
+        .unmark-btn {
+            background: #dc3545;
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        @media (max-width: 900px) {
+            .attendance-wrapper {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<h1>Employee Attendance</h1>
+
+<div class="attendance-wrapper">
+
+    <!-- NOT MARKED -->
+    <div class="column not-marked" id="notMarked">
+        <h2>❌ Not Marked</h2>
+
+        <div class="employee-card">
+            <div class="employee-info">
+                <strong>Ravi Kumar</strong><br>
+                <span>Software Engineer</span>
+            </div>
+            <button class="mark-btn" onclick="markPresent(this)">Mark Present</button>
+        </div>
+
+        <div class="employee-card">
+            <div class="employee-info">
+                <strong>Anjali Sharma</strong><br>
+                <span>HR Executive</span>
+            </div>
+            <button class="mark-btn" onclick="markPresent(this)">Mark Present</button>
+        </div>
+
+        <div class="employee-card">
+            <div class="employee-info">
+                <strong>Kiran Patel</strong><br>
+                <span>QA Tester</span>
+            </div>
+            <button class="mark-btn" onclick="markPresent(this)">Mark Present</button>
+        </div>
+    </div>
+
+    <!-- MARKED -->
+    <div class="column marked" id="marked">
+        <h2>✅ Marked</h2>
+
+        <div class="employee-card">
+            <div class="employee-info">
+                <strong>Suresh Reddy</strong><br>
+                <span>Backend Developer</span>
+            </div>
+            <button class="unmark-btn" onclick="unmark(this)">Unmark</button>
+        </div>
+
+        <div class="employee-card">
+            <div class="employee-info">
+                <strong>Priya Singh</strong><br>
+                <span>UI Designer</span>
+            </div>
+            <button class="unmark-btn" onclick="unmark(this)">Unmark</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function markPresent(button) {
+        const card = button.parentElement;
+        button.textContent = "Unmark";
+        button.className = "unmark-btn";
+        button.setAttribute("onclick", "unmark(this)");
+        document.getElementById("marked").appendChild(card);
+    }
+
+    function unmark(button) {
+        const card = button.parentElement;
+        button.textContent = "Mark Present";
+        button.className = "mark-btn";
+        button.setAttribute("onclick", "markPresent(this)");
+        document.getElementById("notMarked").appendChild(card);
+    }
+</script>
+
+</body>
+</html>
